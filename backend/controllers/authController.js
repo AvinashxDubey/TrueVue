@@ -73,13 +73,13 @@ const login = async (req, res) => {
     }
 };
 
-const getP = async (req, res) => {
+const getProfile = async (req, res) => {
     try {
-        const id = req.id;
-        const user = User.findById(id).select('-password');
+        const id = req.user.id;
+        const user = await User.findById(id).select('-password');
 
         if (!user) {
-            return res.json(404).json({ message: 'User not found!' });
+            return res.status(404).json({ message: 'User not found!' });
         }
 
         res.status(200).json({
@@ -93,4 +93,4 @@ const getP = async (req, res) => {
     }
 }
 
-module.exports = { signupValidation, loginValidation, signup, login, profile };
+module.exports = { signupValidation, loginValidation, signup, login, getProfile };
